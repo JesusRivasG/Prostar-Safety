@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prostar – Daily Safety Forms</title>
+<style>
+:root {
+  --navy: #1A2B4A;
+  --orange: #E8611A;
+  --orange-light: #FFF0E8;
+  --orange-mid: #F5A06A;
+  --gray-50: #F7F8FA;
+  --gray-100: #EDEEF1;
+  --gray-200: #D5D7DC;
+  --gray-400: #9099A8;
+  --gray-700: #3D4456;
+  --gray-900: #1A1F2E;
+  --green: #1A6B3C;
+  --green-light: #E6F4EC;
+  --red: #B91C1C;
+  --red-light: #FEF2F2;
+  --yellow: #854D0E;
+  --yellow-light: #FEFCE8;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--gray-50);color:var(--gray-900);font-size:14px;line-height:1.5;min-height:100vh;}
+
+.site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-md);}
+.header-inner{max-width:900px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:32px;height:32px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;}
+.logo-text{font-size:15px;font-weight:600;}
+.logo-text span{color:var(--orange-mid);font-weight:400;}
+.tab-bar{display:flex;gap:4px;}
+.tab-btn{background:transparent;border:none;color:rgba(255,255,255,0.6);font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tab-btn:hover{background:rgba(255,255,255,0.08);color:#fff;}
+.tab-btn.active{background:var(--orange);color:#fff;}
+
+.container{max-width:900px;margin:0 auto;padding:20px 16px 80px;}
+
+.meta-strip{background:#fff;border:1px solid var(--gray-100);border-radius:var(--radius-lg);padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-bottom:20px;box-shadow:var(--shadow);}
+.meta-field label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:var(--gray-400);margin-bottom:4px;}
+.meta-field input,.meta-field select{width:100%;border:1px solid var(--gray-200);border-radius:var(--radius);padding:7px 10px;font-size:13px;color:var(--gray-900);background:var(--gray-50);outline:none;transition:border-color 0.15s;font-family:inherit;}
+.meta-field input:focus,.meta-field select:focus{border-color:var(--orange);background:#fff;}
+
+.section-card{background:#fff;border:1px solid var(--gray-100);border-radius:var(--radius-lg);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow);}
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;cursor:pointer;user-select:none;border-left:4px solid var(--navy);transition:background 0.12s;}
+.section-header:hover{background:var(--gray-50);}
+.section-header.has-issue{border-left-color:var(--red);}
+.section-header.all-ok{border-left-color:var(--green);}
+.section-title-row{display:flex;align-items:center;gap:10px;}
+.section-icon{width:30px;height:30px;background:var(--navy);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:background 0.2s;}
+.section-header.has-issue .section-icon{background:var(--red);}
+.section-header.all-ok .section-icon{background:var(--green);}
+.section-name{font-size:13px;font-weight:600;}
+.section-ref{font-size:11px;color:var(--gray-400);margin-top:1px;}
+.section-badge{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600;}
+.badge-pending{background:var(--gray-100);color:var(--gray-400);}
+.badge-ok{background:var(--green-light);color:var(--green);}
+.badge-issue{background:var(--red-light);color:var(--red);}
+.chevron{font-size:11px;color:var(--gray-400);transition:transform 0.2s;margin-left:8px;}
+.chevron.open{transform:rotate(180deg);}
+.section-body{display:none;border-top:1px solid var(--gray-100);}
+.section-body.open{display:block;}
+
+.insp-table{width:100%;border-collapse:collapse;}
+.insp-table thead th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);padding:8px 12px;background:var(--gray-50);text-align:left;border-bottom:1px solid var(--gray-100);}
+.insp-table thead th:not(:first-child){text-align:center;width:52px;}
+.insp-row{border-bottom:1px solid var(--gray-100);transition:background 0.1s;}
+.insp-row:last-child{border-bottom:none;}
+.insp-row:hover{background:var(--gray-50);}
+.insp-row.ns-active{background:var(--red-light);}
+.item-label{padding:10px 12px;font-size:13px;color:var(--gray-700);}
+.ohsr-tag{display:inline-block;font-size:10px;background:#EEF1F8;color:var(--navy);padding:1px 6px;border-radius:4px;margin-left:6px;font-weight:600;vertical-align:middle;}
+.radio-cell{text-align:center;padding:10px 6px;}
+.radio-cell input[type="radio"]{display:none;}
+.radio-cell label{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;border:1.5px solid var(--gray-200);cursor:pointer;font-size:12px;font-weight:600;transition:all 0.12s;color:var(--gray-400);}
+.radio-cell input[type="radio"]:checked+label{border-color:transparent;}
+.s-label input:checked+label{background:var(--green-light);color:var(--green);border-color:var(--green);}
+.ns-label input:checked+label{background:var(--red-light);color:var(--red);border-color:var(--red);}
+.na-label input:checked+label{background:var(--gray-100);color:var(--gray-400);border-color:var(--gray-200);}
+
+.action-row{display:none;}
+.action-row.visible{display:table-row;}
+.action-row td{padding:0 12px 10px 28px;}
+.action-input{width:100%;border:1.5px solid var(--red);border-radius:6px;padding:7px 10px;font-size:12px;color:var(--gray-900);background:var(--red-light);outline:none;resize:vertical;min-height:52px;font-family:inherit;}
+.action-input::placeholder{color:#EF9999;}
+.action-input:focus{background:#fff;}
+
+/* Photo upload per NS item */
+.photo-upload-area{display:flex;align-items:center;gap:8px;padding:0 12px 10px 28px;}
+.photo-upload-btn{font-size:11px;padding:5px 10px;border:1px dashed var(--gray-200);border-radius:6px;cursor:pointer;color:var(--gray-400);background:#fff;transition:all 0.12s;}
+.photo-upload-btn:hover{border-color:var(--orange);color:var(--orange);}
+.photo-thumbs{display:flex;flex-wrap:wrap;gap:6px;}
+.photo-thumb{position:relative;width:48px;height:48px;border-radius:6px;overflow:hidden;border:1px solid var(--gray-200);}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;}
+.photo-thumb .remove-photo{position:absolute;top:1px;right:1px;width:14px;height:14px;background:var(--red);border-radius:50%;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;}
+
+.fha-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:600px){.fha-grid{grid-template-columns:1fr;}}
+.fha-category{border-right:1px solid var(--gray-100);}
+.fha-category:nth-child(even){border-right:none;}
+.fha-category-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--gray-400);padding:10px 14px 6px;border-bottom:1px solid var(--gray-100);background:var(--gray-50);display:flex;align-items:center;gap:6px;}
+.fha-item{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border-bottom:1px solid var(--gray-100);cursor:pointer;transition:background 0.1s;}
+.fha-item:last-child{border-bottom:none;}
+.fha-item:hover{background:var(--gray-50);}
+.fha-item.checked{background:var(--red-light);}
+.fha-checkbox{width:17px;height:17px;border:1.5px solid var(--gray-200);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all 0.12s;}
+.fha-item.checked .fha-checkbox{background:var(--red);border-color:var(--red);}
+.fha-item.checked .fha-checkbox::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.fha-label{font-size:12.5px;color:var(--gray-700);line-height:1.4;}
+
+.risk-panel{padding:16px;background:var(--gray-50);border-top:1px solid var(--gray-100);}
+.risk-panel-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);margin-bottom:12px;}
+.hazard-rank-row{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;}
+.hazard-rank-label{font-size:12px;color:var(--gray-700);font-weight:500;}
+.rank-select{border:1px solid var(--gray-200);border-radius:5px;padding:4px 6px;font-size:11px;color:var(--gray-700);background:#fff;outline:none;font-family:inherit;}
+.risk-result{font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;min-width:80px;text-align:center;}
+.risk-imminent{background:#FEE2E2;color:#991B1B;}
+.risk-serious{background:#FEF3C7;color:#92400E;}
+.risk-moderate{background:var(--yellow-light);color:var(--yellow);}
+.risk-minor{background:var(--green-light);color:var(--green);}
+.risk-na{background:var(--gray-100);color:var(--gray-400);}
+.risk-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;margin-top:14px;}
+.legend-block{background:#fff;border:1px solid var(--gray-100);border-radius:6px;padding:8px 10px;}
+.legend-block h4{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);margin-bottom:5px;}
+.legend-block p{color:var(--gray-700);margin-bottom:2px;}
+.no-hazards-note{text-align:center;color:var(--gray-400);font-size:12px;padding:20px;}
+
+.notes-area{padding:14px 18px;border-top:1px solid var(--gray-100);}
+.notes-area label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);margin-bottom:6px;}
+.notes-area textarea{width:100%;border:1px solid var(--gray-200);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--gray-900);resize:vertical;min-height:72px;outline:none;font-family:inherit;}
+.notes-area textarea:focus{border-color:var(--orange);}
+
+.sig-area{padding:16px 18px;border-top:1px solid var(--gray-100);display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:500px){.sig-area{grid-template-columns:1fr;}}
+.sig-field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);display:block;margin-bottom:5px;}
+.sig-field input{width:100%;border:1px solid var(--gray-200);border-radius:var(--radius);padding:7px 10px;font-size:13px;outline:none;font-family:inherit;}
+.sig-field input:focus{border-color:var(--orange);}
+
+/* Global photo drop zone */
+.global-photo-zone{padding:16px 18px;border-top:1px solid var(--gray-100);}
+.global-photo-zone label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);margin-bottom:8px;}
+.drop-zone{border:2px dashed var(--gray-200);border-radius:var(--radius-lg);padding:24px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--gray-50);}
+.drop-zone:hover,.drop-zone.dragover{border-color:var(--orange);background:var(--orange-light);}
+.drop-zone-text{font-size:13px;color:var(--gray-400);}
+.drop-zone-text strong{color:var(--orange);}
+.global-photo-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.global-photo-card{position:relative;width:90px;height:90px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-200);box-shadow:var(--shadow);}
+.global-photo-card img{width:100%;height:100%;object-fit:cover;}
+.global-photo-card .photo-caption{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.55);padding:3px 5px;}
+.global-photo-card .photo-caption input{width:100%;background:transparent;border:none;color:#fff;font-size:10px;outline:none;font-family:inherit;}
+.global-photo-card .photo-caption input::placeholder{color:rgba(255,255,255,0.6);}
+.global-photo-card .remove-gp{position:absolute;top:3px;right:3px;width:16px;height:16px;background:var(--red);border-radius:50%;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;}
+
+.progress-bar-wrap{background:var(--gray-100);border-radius:3px;height:4px;margin-bottom:18px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:var(--orange);border-radius:3px;transition:width 0.3s;width:0%;}
+.summary-banner{display:none;padding:12px 16px;border-radius:var(--radius);margin-bottom:16px;font-size:13px;font-weight:500;align-items:center;gap:8px;}
+.summary-banner.show{display:flex;}
+.banner-green{background:var(--green-light);color:var(--green);}
+.banner-red{background:var(--red-light);color:var(--red);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+.form-actions{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--gray-200);padding:10px 16px;display:flex;justify-content:flex-end;gap:10px;z-index:50;box-shadow:0 -4px 16px rgba(0,0,0,0.07);}
+.btn{padding:9px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all 0.15s;display:flex;align-items:center;gap:6px;font-family:inherit;}
+.btn-secondary{background:#fff;border-color:var(--gray-200);color:var(--gray-700);}
+.btn-secondary:hover{background:var(--gray-50);border-color:var(--gray-400);}
+.btn-primary{background:var(--orange);color:#fff;border-color:var(--orange);}
+.btn-primary:hover{background:#D4561A;}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy);}
+.btn-navy:hover{background:#142036;}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green);}
+.btn-green:hover{background:#145230;}
+
+/* ── REPORT MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;overflow-y:auto;padding:20px;}
+.modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;}
+.modal{background:#fff;border-radius:var(--radius-lg);max-width:820px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.2);overflow:hidden;}
+.modal-header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;}
+.modal-header h2{font-size:16px;font-weight:600;}
+.modal-close{background:transparent;border:none;color:rgba(255,255,255,0.7);font-size:20px;cursor:pointer;padding:0;line-height:1;}
+.modal-close:hover{color:#fff;}
+.modal-body{padding:0;}
+
+/* Report styles */
+.rpt{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:13px;color:#1a1f2e;}
+.rpt-header{background:var(--navy);color:#fff;padding:28px 32px;display:flex;align-items:flex-start;justify-content:space-between;}
+.rpt-logo-block .rpt-company{font-size:22px;font-weight:700;letter-spacing:-0.3px;}
+.rpt-logo-block .rpt-company span{color:var(--orange-mid);}
+.rpt-logo-block .rpt-tagline{font-size:12px;color:rgba(255,255,255,0.55);margin-top:2px;}
+.rpt-meta-block{text-align:right;}
+.rpt-form-title{font-size:14px;font-weight:600;color:rgba(255,255,255,0.9);}
+.rpt-date{font-size:12px;color:rgba(255,255,255,0.55);margin-top:3px;}
+.rpt-seq{display:inline-block;background:var(--orange);padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-top:6px;}
+
+.rpt-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--gray-100);}
+.rpt-info-cell{padding:12px 20px;border-right:1px solid var(--gray-100);}
+.rpt-info-cell:last-child{border-right:none;}
+.rpt-info-label{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);font-weight:600;margin-bottom:3px;}
+.rpt-info-value{font-size:13px;color:var(--gray-900);font-weight:500;}
+
+.rpt-section{border-bottom:1px solid var(--gray-100);}
+.rpt-section-header{padding:10px 20px;background:var(--gray-50);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--gray-100);}
+.rpt-section-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--navy);}
+.rpt-status-ok{color:var(--green);font-size:11px;font-weight:600;}
+.rpt-status-issue{color:var(--red);font-size:11px;font-weight:600;}
+.rpt-status-partial{color:var(--yellow);font-size:11px;font-weight:600;}
+.rpt-items{padding:8px 20px;}
+.rpt-item-row{display:flex;align-items:flex-start;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--gray-50);}
+.rpt-item-row:last-child{border-bottom:none;}
+.rpt-item-text{font-size:12px;color:var(--gray-700);flex:1;padding-right:12px;}
+.rpt-item-ref{font-size:10px;color:var(--gray-400);white-space:nowrap;}
+.rpt-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;white-space:nowrap;margin-left:8px;}
+.rpt-s{background:var(--green-light);color:var(--green);}
+.rpt-ns{background:var(--red-light);color:var(--red);}
+.rpt-na{background:var(--gray-100);color:var(--gray-400);}
+.rpt-action{background:var(--red-light);border-left:3px solid var(--red);padding:6px 10px;border-radius:0 4px 4px 0;margin:4px 0 6px 12px;font-size:11px;color:var(--red);}
+.rpt-action strong{display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px;}
+
+.rpt-hazard-section{padding:0 20px 14px;}
+.rpt-hazard-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);padding:10px 0 6px;}
+.rpt-hazard-row{display:grid;grid-template-columns:1fr 70px 80px 90px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--gray-50);font-size:12px;}
+.rpt-hazard-row:last-child{border-bottom:none;}
+.rpt-hazard-name{color:var(--gray-700);}
+.rpt-sev,.rpt-prob,.rpt-risk{font-size:11px;padding:2px 7px;border-radius:10px;text-align:center;font-weight:600;}
+
+.rpt-photos-section{padding:14px 20px;}
+.rpt-photos-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);margin-bottom:10px;}
+.rpt-photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.rpt-photo-card{border-radius:6px;overflow:hidden;border:1px solid var(--gray-200);}
+.rpt-photo-card img{width:100%;height:80px;object-fit:cover;display:block;}
+.rpt-photo-caption{font-size:10px;color:var(--gray-400);padding:3px 6px;background:var(--gray-50);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.rpt-signature-block{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 20px;background:var(--gray-50);border-top:1px solid var(--gray-100);}
+.rpt-sig-field .rpt-sig-label{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);font-weight:600;margin-bottom:4px;}
+.rpt-sig-line{border-bottom:1.5px solid var(--gray-200);padding-bottom:4px;font-size:13px;color:var(--gray-900);min-height:24px;}
+
+.rpt-footer{background:var(--navy);color:rgba(255,255,255,0.5);font-size:10px;padding:10px 20px;display:flex;justify-content:space-between;}
+.rpt-footer strong{color:rgba(255,255,255,0.8);}
+
+.rpt-summary-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--gray-100);border-bottom:2px solid var(--gray-100);}
+.rpt-summary-cell{padding:12px 16px;text-align:center;border-right:1px solid var(--gray-100);}
+.rpt-summary-cell:last-child{border-right:none;}
+.rpt-summary-num{font-size:22px;font-weight:700;}
+.rpt-summary-label{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);margin-top:2px;}
+.num-s{color:var(--green);}
+.num-ns{color:var(--red);}
+.num-na{color:var(--gray-400);}
+.num-total{color:var(--navy);}
+
+.modal-actions{padding:14px 20px;background:var(--gray-50);border-top:1px solid var(--gray-100);display:flex;justify-content:flex-end;gap:10px;}
+
+/* PPE checkboxes */
+#ppe-checkboxes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+#ppe-checkboxes label{display:flex;align-items:center;gap:5px;font-size:12px;background:#fff;border:1px solid var(--gray-200);border-radius:6px;padding:5px 10px;cursor:pointer;transition:all 0.12s;}
+
+@media print{
+  body{font-size:11px;}
+  .site-header,.form-actions,.tab-bar,.modal-overlay{display:none!important;}
+  .tab-panel{display:block!important;}
+  .section-body{display:block!important;}
+  .action-row.visible{display:table-row!important;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">PS</div>
+      <div class="logo-text">Prostar <span>Safety Forms</span></div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('dsi',this)">📋 Daily Inspection</button>
+      <button class="tab-btn" onclick="switchTab('fha',this)">⚠️ Field Hazard Assessment</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ═══════════ TAB 1 – DAILY SITE INSPECTION ═══════════ -->
+<div class="tab-panel active" id="tab-dsi">
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="dsi-progress"></div></div>
+  <div class="summary-banner" id="dsi-banner"></div>
+
+  <div class="meta-strip">
+    <div class="meta-field"><label>Date</label><input type="date" id="dsi-date"></div>
+    <div class="meta-field"><label>Project Name</label><input type="text" id="dsi-project" placeholder="Project name"></div>
+    <div class="meta-field"><label>Site Address</label><input type="text" id="dsi-address" placeholder="Site address"></div>
+    <div class="meta-field"><label>Inspector</label><input type="text" id="dsi-inspector" placeholder="Full name"></div>
+    <div class="meta-field"><label>Job Title</label><input type="text" id="dsi-title" placeholder="CSO / Supervisor..."></div>
+    <div class="meta-field"><label>Sequence #</label><input type="text" id="dsi-seq" placeholder="e.g. 001"></div>
+  </div>
+
+  <div id="dsi-sections"></div>
+
+  <!-- General photos for DSI -->
+  <div class="section-card">
+    <div class="section-header" style="cursor:default;border-left-color:var(--orange);">
+      <div class="section-title-row">
+        <div class="section-icon">📷</div>
+        <div><div class="section-name">Site Photos</div><div class="section-ref">Attach photos — drag & drop or click to upload</div></div>
+      </div>
+    </div>
+    <div class="global-photo-zone">
+      <label>Upload photos (conditions, issues, equipment)</label>
+      <div class="drop-zone" id="dsi-dropzone" onclick="document.getElementById('dsi-photo-input').click()" ondragover="onDragOver(event,'dsi-dropzone')" ondragleave="onDragLeave('dsi-dropzone')" ondrop="onDrop(event,'dsi-photos')">
+        <div class="drop-zone-text">📷 <strong>Click to upload</strong> or drag & drop photos here<br><span style="font-size:11px;">JPG, PNG, HEIC — multiple files accepted</span></div>
+      </div>
+      <input type="file" id="dsi-photo-input" accept="image/*" multiple style="display:none" onchange="addPhotos(this,'dsi-photos')">
+      <div class="global-photo-grid" id="dsi-photos"></div>
+    </div>
+    <div class="sig-area">
+      <div class="sig-field"><label>Inspector Signature</label><input type="text" id="dsi-sig" placeholder="Full name"></div>
+      <div class="sig-field"><label>Time Ended</label><input type="time" id="dsi-time-end"></div>
+    </div>
+    <div class="notes-area">
+      <label>General Comments</label>
+      <textarea id="dsi-comments" placeholder="Additional observations, actions taken, follow-up required..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 2 – FIELD HAZARD ASSESSMENT ═══════════ -->
+<div class="tab-panel" id="tab-fha">
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="fha-progress"></div></div>
+
+  <div class="meta-strip">
+    <div class="meta-field"><label>Date</label><input type="date" id="fha-date"></div>
+    <div class="meta-field"><label>Project Name</label><input type="text" id="fha-project" placeholder="Project name"></div>
+    <div class="meta-field"><label>Site Address</label><input type="text" id="fha-address" placeholder="Site address"></div>
+    <div class="meta-field"><label>Supervisor</label><input type="text" id="fha-supervisor" placeholder="Full name"></div>
+    <div class="meta-field"><label>Task / Work Activity</label><input type="text" id="fha-task" placeholder="Task being assessed"></div>
+    <div class="meta-field"><label>Weather Conditions</label>
+      <select id="fha-weather">
+        <option value="">Select...</option>
+        <option>Clear</option><option>Cloudy</option><option>Rain</option>
+        <option>Wind</option><option>Snow</option><option>Extreme Cold</option><option>Extreme Heat</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Hazard checklist -->
+  <div class="section-card">
+    <div class="section-header" style="cursor:default;border-left-color:var(--orange);">
+      <div class="section-title-row">
+        <div class="section-icon">🔍</div>
+        <div><div class="section-name">Hazard Identification</div><div class="section-ref">OHSR Part 4 — Check all hazards present in the work area</div></div>
+      </div>
+      <span class="section-badge badge-pending" id="fha-hazard-badge">0 identified</span>
+    </div>
+    <div id="fha-hazard-grid"></div>
+  </div>
+
+  <!-- Risk ranking -->
+  <div class="section-card">
+    <div class="section-header" style="cursor:default;border-left-color:var(--navy);">
+      <div class="section-title-row">
+        <div class="section-icon">📊</div>
+        <div><div class="section-name">Risk Ranking</div><div class="section-ref">OHSR 4.3 — Assign severity and probability to each identified hazard</div></div>
+      </div>
+    </div>
+    <div class="risk-panel">
+      <div class="risk-panel-title">Identified Hazards — assign risk rating</div>
+      <div id="risk-rows"><div class="no-hazards-note">No hazards identified yet. Check hazards above to assign risk ratings.</div></div>
+      <div class="risk-legend">
+        <div class="legend-block">
+          <h4>Severity (1–5)</h4>
+          <p><strong>1</strong> – Imminent danger (death/serious injury)</p>
+          <p><strong>2</strong> – Serious (severe injury/major damage)</p>
+          <p><strong>3</strong> – Moderate (risk of injury/illness)</p>
+          <p><strong>4</strong> – Minor (low risk)</p>
+          <p><strong>5</strong> – N/A</p>
+        </div>
+        <div class="legend-block">
+          <h4>Probability (A–E)</h4>
+          <p><strong>A</strong> – Probable (highly likely, imminent)</p>
+          <p><strong>B</strong> – Reasonably probable (likely eventually)</p>
+          <p><strong>C</strong> – Remote (could occur)</p>
+          <p><strong>D</strong> – Extremely remote (unlikely)</p>
+          <p><strong>E</strong> – N/A</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="section-card">
+    <div class="section-header" style="cursor:default;border-left-color:var(--navy);">
+      <div class="section-title-row">
+        <div class="section-icon">🛡️</div>
+        <div><div class="section-name">Hazard Controls</div><div class="section-ref">OHSR 4.3(2) — Hierarchy: Eliminate → Substitute → Engineering → Admin → PPE</div></div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>Controls implemented</label>
+      <textarea id="fha-controls" placeholder="Describe controls applied (elimination, substitution, engineering, administrative, PPE)..."></textarea>
+    </div>
+    <div class="notes-area" style="padding-top:0;">
+      <label>PPE required for this task</label>
+      <div id="ppe-checkboxes"></div>
+    </div>
+  </div>
+
+  <!-- Photos FHA -->
+  <div class="section-card">
+    <div class="section-header" style="cursor:default;border-left-color:var(--navy);">
+      <div class="section-title-row">
+        <div class="section-icon">📷</div>
+        <div><div class="section-name">Hazard Photos</div><div class="section-ref">Attach photos of identified hazards</div></div>
+      </div>
+    </div>
+    <div class="global-photo-zone">
+      <label>Upload hazard photos</label>
+      <div class="drop-zone" id="fha-dropzone" onclick="document.getElementById('fha-photo-input').click()" ondragover="onDragOver(event,'fha-dropzone')" ondragleave="onDragLeave('fha-dropzone')" ondrop="onDrop(event,'fha-photos')">
+        <div class="drop-zone-text">📷 <strong>Click to upload</strong> or drag & drop photos here</div>
+      </div>
+      <input type="file" id="fha-photo-input" accept="image/*" multiple style="display:none" onchange="addPhotos(this,'fha-photos')">
+      <div class="global-photo-grid" id="fha-photos"></div>
+    </div>
+  </div>
+
+  <!-- Workers briefed -->
+  <div class="section-card">
+    <div class="section-header" style="cursor:default;border-left-color:var(--navy);">
+      <div class="section-title-row">
+        <div class="section-icon">👷</div>
+        <div><div class="section-name">Workers Briefed</div><div class="section-ref">OHSR 4.3(3) — All workers must be informed of identified hazards</div></div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>Workers present and briefed</label>
+      <textarea id="fha-workers" placeholder="List names of all workers on site who were briefed on identified hazards..."></textarea>
+    </div>
+    <div class="sig-area">
+      <div class="sig-field"><label>Supervisor Signature</label><input type="text" id="fha-sig" placeholder="Full name"></div>
+      <div class="sig-field"><label>Time</label><input type="time" id="fha-time"></div>
+    </div>
+  </div>
+</div><!-- /tab-fha -->
+
+</div><!-- /container -->
+
+<!-- ── Fixed action bar ── -->
+<div class="form-actions">
+  <button class="btn btn-secondary" onclick="clearForm()">🗑 Clear</button>
+  <button class="btn btn-secondary" onclick="window.print()">🖨 Print</button>
+  <button class="btn btn-green" onclick="generateReport()">📄 Generate Report</button>
+</div>
+
+<!-- ── REPORT MODAL ── -->
+<div class="modal-overlay" id="report-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📄 Safety Inspection Report — Preview</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="report-content"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      <button class="btn btn-secondary" onclick="printReport()">🖨 Print Report</button>
+      <button class="btn btn-primary" onclick="savePDF()">📥 Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════ DATA ═══════════
+const DSI_SECTIONS = [
+  { id:'access', name:'Site Access', icon:'🚧', ref:'OHSR Part 13 / Part 8', items:[
+    {id:'a1',label:'Ground level: clean, level, or safe if sloped',ref:'13.2'},
+    {id:'a2',label:'Adequate ramps — proper construction and slip-resistant surface',ref:'13.5'},
+    {id:'a3',label:'Adequate and safe stairs where required',ref:'13.11'},
+    {id:'a4',label:'Ladders in good condition and properly secured',ref:'13.14'},
+    {id:'a5',label:'Emergency evacuation routes clear and signed',ref:'4.13'},
+  ]},
+  { id:'housekeeping', name:'Housekeeping', icon:'🧹', ref:'OHSR 4.43', items:[
+    {id:'h1',label:'Walkways tidy and free of obstructions',ref:'4.43'},
+    {id:'h2',label:'Work areas clean and organized',ref:'4.43'},
+    {id:'h3',label:'Clear access and landing zones maintained',ref:'4.43'},
+    {id:'h4',label:'Waste and scrap materials properly disposed of',ref:'4.43'},
+  ]},
+  { id:'public', name:'Public Area Protection', icon:'🚦', ref:'OHSR Part 8', items:[
+    {id:'p1',label:'Barricades properly located (within 4.5 m of work zone)',ref:'8.1'},
+    {id:'p2',label:'Entrances clearly marked with required signage',ref:'8.5'},
+    {id:'p3',label:'Overhead protection / covered walkways where required',ref:'8.3'},
+    {id:'p4',label:'Minimum height and width requirements met',ref:'8.3'},
+    {id:'p5',label:'Adequate lighting provided where required',ref:'8.9'},
+    {id:'p6',label:'Adequate signage posted for residents / tenants',ref:'4.7'},
+  ]},
+  { id:'fallprotection', name:'Fall Protection', icon:'🪝', ref:'OHSR Part 11', items:[
+    {id:'f1',label:'Fall Protection Plan present in site Safety Binder',ref:'11.2'},
+    {id:'f2',label:'Equipment CSA approved and properly worn/fitted',ref:'11.3'},
+    {id:'f3',label:'All fall protection equipment in safe, serviceable condition',ref:'11.3'},
+    {id:'f4',label:'Floor openings and exposed edges protected',ref:'11.5'},
+    {id:'f5',label:'Boom lift / aerial lift — pre-use inspection completed',ref:'13.53'},
+    {id:'f6',label:'Bosun chair / suspended access — valid work permit in place',ref:'11.24'},
+    {id:'f7',label:'Ladders secured and at correct angle (4:1 ratio)',ref:'13.14'},
+    {id:'f8',label:'Scaffolding inspected by a qualified / competent person',ref:'13.22'},
+    {id:'f9',label:'Swing-fall hazards identified and controlled',ref:'11.4'},
+  ]},
+  { id:'firstaid', name:'First Aid Requirements', icon:'🩺', ref:'OHSR Part 3', items:[
+    {id:'fa1',label:'Qualified first aid attendant on site per worker count',ref:'3.14'},
+    {id:'fa2',label:'Adequate number of first aid kits available',ref:'3.16'},
+    {id:'fa3',label:'First aid kit contents complete and not expired',ref:'3.16'},
+    {id:'fa4',label:'Emergency contact numbers posted (911 + site contacts)',ref:'3.1'},
+    {id:'fa5',label:'First aid room available and stocked (if applicable)',ref:'3.17'},
+  ]},
+  { id:'fire', name:'Fire Protection', icon:'🔥', ref:'OHSR Part 5 / BC Fire Code', items:[
+    {id:'fi1',label:'Construction Fire Safety Plan on site',ref:'5.78'},
+    {id:'fi2',label:'Fire extinguishers in required locations',ref:'5.80'},
+    {id:'fi3',label:'Extinguishers fully charged and annually inspected',ref:'5.80'},
+    {id:'fi4',label:'Extinguishers clearly identified and accessible',ref:'5.80'},
+    {id:'fi5',label:'Extension cords in safe condition (ends, casings, connections)',ref:'19.2'},
+    {id:'fi6',label:'GFCIs in place where required',ref:'19.2'},
+    {id:'fi7',label:'Flammable materials stored correctly and away from ignition sources',ref:'5.82'},
+  ]},
+  { id:'ppe', name:'Personal Protective Equipment', icon:'🥽', ref:'OHSR Part 8', items:[
+    {id:'pp1',label:'Site-required PPE identified and communicated',ref:'8.11'},
+    {id:'pp2',label:'Site-specific PPE available for all workers',ref:'8.11'},
+    {id:'pp3',label:'All site personnel trained in proper PPE use',ref:'8.11'},
+    {id:'pp4',label:'Foreman wearing correct PPE for site conditions',ref:'8.11'},
+    {id:'pp5',label:'All crew/workers wearing correct PPE',ref:'8.11'},
+  ]},
+  { id:'whmis', name:'WHMIS / Hazardous Materials', icon:'☣️', ref:'OHSR Part 5 / WHMIS 2015', items:[
+    {id:'w1',label:'SDS available in Safety Binder for all products on site',ref:'5.4'},
+    {id:'w2',label:'All products properly labelled per GHS/WHMIS 2015',ref:'5.4'},
+    {id:'w3',label:'WHMIS training documented and current for all workers',ref:'5.3'},
+    {id:'w4',label:'Hazardous materials stored correctly and compatibly',ref:'5.58'},
+  ]},
+  { id:'safetybinder', name:'Safety Binder & Documentation', icon:'📁', ref:'OHSR 3.1', items:[
+    {id:'sb1',label:'Safety Binder present on site and accessible',ref:'3.1'},
+    {id:'sb2',label:'Safety policies, procedures, roles & responsibilities included',ref:'3.1'},
+    {id:'sb3',label:'Adequate blank forms on hand (injury, hazard, meeting forms)',ref:'3.1'},
+    {id:'sb4',label:'WorkSafeBC information poster posted',ref:'3.1'},
+    {id:'sb5',label:'Proper signage: exits, fire lanes, first aid kit location',ref:'4.13'},
+    {id:'sb6',label:'Emergency call tree available on site',ref:'3.1'},
+    {id:'sb7',label:'Worker certifications copies in Safety Binder',ref:'3.25'},
+  ]},
+  { id:'workered', name:'Worker Education & Training', icon:'📚', ref:'OHSR 3.23–3.27', items:[
+    {id:'we1',label:'Foreman / workers familiar with safety binder and contents',ref:'3.23'},
+    {id:'we2',label:'WorkSafeBC Toolbox Talks reviewed and signed this week',ref:'3.25'},
+    {id:'we3',label:'WHMIS training completed and on record',ref:'5.3'},
+    {id:'we4',label:'Crew certifications current (fall protection, WHMIS, first aid, etc.)',ref:'3.27'},
+  ]},
+  { id:'hygiene', name:'Hygiene & Sanitary Facilities', icon:'🚿', ref:'OHSR Part 4', items:[
+    {id:'hy1',label:'Washroom facilities available and accessible on site',ref:'4.82'},
+    {id:'hy2',label:'Facilities in clean and hygienic condition',ref:'4.82'},
+  ]},
+  { id:'signage', name:'Signs & Print Materials', icon:'🪧', ref:'OHSR Part 4', items:[
+    {id:'si1',label:'Work areas adequately marked and labelled',ref:'4.7'},
+    {id:'si2',label:'"Men Working Above" sign posted where required',ref:'4.7'},
+    {id:'si3',label:'Safety / warning signs in place and legible',ref:'4.7'},
+    {id:'si4',label:'Safety binder stocked with blank forms',ref:'3.1'},
+  ]},
+];
+
+const FHA_CATEGORIES = [
+  { id:'env', name:'Environmental Hazards', icon:'🌿', items:[
+    'Work area debris or tripping hazards','Material storage not identified or labelled',
+    'Air quality poor: dust / mist / fumes','Unsafe noise levels',
+    'Extreme site temperatures','Extreme weather conditions',
+    'Waste not properly disposed','Spill potential present','SDS unavailable for product on site',
+  ]},
+  { id:'elec', name:'Electrical Hazards', icon:'⚡', items:[
+    'Exposed or damaged wires','Work requiring electrical permit',
+    'Low lighting levels','Working on / near energized equipment',
+    'Unsafe electrical cords or connections','No fire extinguisher nearby',
+    'Exposed overhead power lines','Water present near electrical work',
+  ]},
+  { id:'ergo', name:'Ergonomic Hazards', icon:'💪', items:[
+    'Small spaces or confined areas','Over-extended body positioning required',
+    'Prolonged twisting or repetitive motion','Excessive lifting or awkward-sized items',
+    'Hands not visible during work','Working overhead for extended periods',
+  ]},
+  { id:'access', name:'Access / Egress Hazards', icon:'🚪', items:[
+    'Aerial lift / personnel basket in use','Scaffolding in use',
+    'Ladders in use','Slip or trip hazard present',
+    'Hoist equipment in use','Evacuation routes or alarms unclear',
+    'Confined / restricted space (entry permit required)',
+  ]},
+  { id:'personal', name:'Personal Limitations', icon:'👤', items:[
+    'No procedures available for task','Missing or confusing instructions',
+    'No trained individual for tool / task','First time performing this task',
+  ]},
+  { id:'overhead', name:'Overhead Hazards', icon:'🪝', items:[
+    'Barricades and signs required below work zone',
+    'Harnesses and lanyards required (OHSR 11.3)',
+    'Tie-off / anchor points in use (OHSR 11.2)',
+    'Falling objects risk present',
+    'Overhead power lines within 7 m (OHSR 11.27)',
+    'Hoisting or moving loads overhead',
+  ]},
+];
+
+const PPE_OPTIONS = ['Hard hat','Safety glasses','Face shield','Hearing protection','Hi-vis vest','Steel-toe boots','Gloves (general)','Respirator N95','Respirator (half-face)','Full-face respirator','Fall protection harness','Safety lanyard / rope grab','Chemical-resistant gloves','Tyvek / coveralls','Safety goggles'];
+
+// ═══════════ BUILD DSI ═══════════
+function buildDSI() {
+  const container = document.getElementById('dsi-sections');
+  DSI_SECTIONS.forEach(sec => {
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.id = 'sec-' + sec.id;
+    card.innerHTML = `
+      <div class="section-header" id="hdr-${sec.id}" onclick="toggleSection('${sec.id}')">
+        <div class="section-title-row">
+          <div class="section-icon" id="ico-${sec.id}">${sec.icon}</div>
+          <div><div class="section-name">${sec.name}</div><div class="section-ref">OHSR ${sec.ref}</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="section-badge badge-pending" id="badge-${sec.id}">—</span>
+          <span class="chevron" id="chev-${sec.id}">▼</span>
+        </div>
+      </div>
+      <div class="section-body" id="body-${sec.id}">
+        <table class="insp-table">
+          <thead><tr><th>Inspection Item</th><th>S</th><th>NS</th><th>NA</th></tr></thead>
+          <tbody id="tbody-${sec.id}"></tbody>
+        </table>
+        <div class="notes-area">
+          <label>Section notes</label>
+          <textarea id="note-${sec.id}" placeholder="Observations, immediate actions taken..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(card);
+
+    const tbody = document.getElementById('tbody-' + sec.id);
+    sec.items.forEach(item => {
+      // item row
+      const row = document.createElement('tr');
+      row.className = 'insp-row';
+      row.id = 'row-' + item.id;
+      row.innerHTML = `
+        <td class="item-label">${item.label}<span class="ohsr-tag">${item.ref}</span></td>
+        <td class="radio-cell s-label"><input type="radio" name="${item.id}" value="S" id="${item.id}-s" onchange="onRadio('${item.id}','S','${sec.id}')"><label for="${item.id}-s">S</label></td>
+        <td class="radio-cell ns-label"><input type="radio" name="${item.id}" value="NS" id="${item.id}-ns" onchange="onRadio('${item.id}','NS','${sec.id}')"><label for="${item.id}-ns">NS</label></td>
+        <td class="radio-cell na-label"><input type="radio" name="${item.id}" value="NA" id="${item.id}-na" onchange="onRadio('${item.id}','NA','${sec.id}')"><label for="${item.id}-na">NA</label></td>`;
+      tbody.appendChild(row);
+      // action row
+      const arow = document.createElement('tr');
+      arow.className = 'action-row';
+      arow.id = 'action-' + item.id;
+      arow.innerHTML = `<td colspan="4"><textarea class="action-input" id="act-${item.id}" placeholder="⚠️ REQUIRES IMMEDIATE ACTION — describe corrective action and person responsible..."></textarea></td>`;
+      tbody.appendChild(arow);
+    });
+  });
+}
+
+// ═══════════ BUILD FHA ═══════════
+function buildFHA() {
+  const grid = document.getElementById('fha-hazard-grid');
+  const wrapper = document.createElement('div');
+  wrapper.className = 'fha-grid';
+  FHA_CATEGORIES.forEach(cat => {
+    const col = document.createElement('div');
+    col.className = 'fha-category';
+    col.innerHTML = `<div class="fha-category-title">${cat.icon} ${cat.name}</div>`;
+    cat.items.forEach((item, idx) => {
+      const itemId = cat.id + '_' + idx;
+      const div = document.createElement('div');
+      div.className = 'fha-item';
+      div.id = 'fha-item-' + itemId;
+      div.onclick = () => toggleHazard(itemId, item, div);
+      div.innerHTML = `<div class="fha-checkbox" id="fhacb-${itemId}"></div><div class="fha-label">${item}</div>`;
+      col.appendChild(div);
+    });
+    wrapper.appendChild(col);
+  });
+  grid.appendChild(wrapper);
+
+  // PPE
+  const ppeWrap = document.getElementById('ppe-checkboxes');
+  PPE_OPTIONS.forEach(ppe => {
+    const label = document.createElement('label');
+    label.style.cssText = 'display:flex;align-items:center;gap:5px;font-size:12px;background:#fff;border:1px solid var(--gray-200);border-radius:6px;padding:5px 10px;cursor:pointer;transition:all 0.12s;';
+    label.innerHTML = `<input type="checkbox" style="accent-color:var(--orange)"> ${ppe}`;
+    label.querySelector('input').onchange = e => {
+      label.style.background = e.target.checked ? 'var(--orange-light)' : '#fff';
+      label.style.borderColor = e.target.checked ? 'var(--orange)' : 'var(--gray-200)';
+    };
+    ppeWrap.appendChild(label);
+  });
+}
+
+// ═══════════ HAZARD LOGIC ═══════════
+const checkedHazards = {};
+
+function toggleHazard(id, label, el) {
+  if (checkedHazards[id]) { delete checkedHazards[id]; el.classList.remove('checked'); }
+  else { checkedHazards[id] = label; el.classList.add('checked'); }
+  updateHazardBadge();
+  updateRiskRows();
+}
+
+function updateHazardBadge() {
+  const count = Object.keys(checkedHazards).length;
+  const badge = document.getElementById('fha-hazard-badge');
+  badge.textContent = count + ' identified';
+  badge.className = 'section-badge ' + (count > 0 ? 'badge-issue' : 'badge-pending');
+  const total = FHA_CATEGORIES.reduce((a,c) => a + c.items.length, 0);
+  document.getElementById('fha-progress').style.width = Math.min(100, Math.round((count / 5) * 100)) + '%';
+}
+
+const riskData = {};
+
+function updateRiskRows() {
+  const container = document.getElementById('risk-rows');
+  const ids = Object.keys(checkedHazards);
+  if (!ids.length) { container.innerHTML = '<div class="no-hazards-note">No hazards identified yet. Check hazards above to assign risk ratings.</div>'; return; }
+  const existing = {};
+  container.querySelectorAll('.hazard-rank-row').forEach(r => {
+    existing[r.dataset.hazardId] = { sev: r.querySelector('[data-type=sev]')?.value||'', prob: r.querySelector('[data-type=prob]')?.value||'' };
+  });
+  container.innerHTML = '';
+  ids.forEach(id => {
+    const prev = existing[id] || {sev:'',prob:''};
+    const row = document.createElement('div');
+    row.className = 'hazard-rank-row'; row.dataset.hazardId = id;
+    row.innerHTML = `
+      <div class="hazard-rank-label">⚠️ ${checkedHazards[id]}</div>
+      <div style="display:flex;gap:6px;">
+        <select class="rank-select" data-type="sev" onchange="calcRisk(this)" style="width:82px">
+          <option value="">Sev...</option>
+          <option ${prev.sev==='1'?'selected':''} value="1">1 – Imminent</option>
+          <option ${prev.sev==='2'?'selected':''} value="2">2 – Serious</option>
+          <option ${prev.sev==='3'?'selected':''} value="3">3 – Moderate</option>
+          <option ${prev.sev==='4'?'selected':''} value="4">4 – Minor</option>
+          <option ${prev.sev==='5'?'selected':''} value="5">5 – N/A</option>
+        </select>
+        <select class="rank-select" data-type="prob" onchange="calcRisk(this)" style="width:92px">
+          <option value="">Prob...</option>
+          <option ${prev.prob==='A'?'selected':''} value="A">A – Probable</option>
+          <option ${prev.prob==='B'?'selected':''} value="B">B – R. Probable</option>
+          <option ${prev.prob==='C'?'selected':''} value="C">C – Remote</option>
+          <option ${prev.prob==='D'?'selected':''} value="D">D – Ext. Remote</option>
+          <option ${prev.prob==='E'?'selected':''} value="E">E – N/A</option>
+        </select>
+      </div>
+      <div class="risk-result risk-na" id="rr-${id}">—</div>`;
+    container.appendChild(row);
+    if (prev.sev||prev.prob) calcRisk(row.querySelector('[data-type=sev]'));
+  });
+}
+
+function calcRisk(sel) {
+  const row = sel.closest('.hazard-rank-row');
+  const id = row.dataset.hazardId;
+  const sev = row.querySelector('[data-type=sev]').value;
+  const prob = row.querySelector('[data-type=prob]').value;
+  const el = document.getElementById('rr-' + id);
+  riskData[id] = { sev, prob, label: checkedHazards[id] };
+  if (!sev || !prob) { el.textContent = '—'; el.className = 'risk-result risk-na'; return; }
+  const s = parseInt(sev), p = ['A','B','C','D','E'].indexOf(prob);
+  let cls, text;
+  if (s <= 2 && p <= 1) { cls = 'risk-imminent'; text = '🔴 Immediate'; riskData[id].level = 'Immediate'; }
+  else if (s <= 2 || p <= 1) { cls = 'risk-serious'; text = '🟠 Serious'; riskData[id].level = 'Serious'; }
+  else if (s === 3) { cls = 'risk-moderate'; text = '🟡 Moderate'; riskData[id].level = 'Moderate'; }
+  else { cls = 'risk-minor'; text = '🟢 Minor'; riskData[id].level = 'Minor'; }
+  el.textContent = text; el.className = 'risk-result ' + cls;
+}
+
+// ═══════════ DSI LOGIC ═══════════
+function onRadio(itemId, value, secId) {
+  document.getElementById('row-' + itemId).classList.toggle('ns-active', value === 'NS');
+  document.getElementById('action-' + itemId).classList.toggle('visible', value === 'NS');
+  updateSectionBadge(secId);
+  updateDSIProgress();
+}
+
+function updateSectionBadge(secId) {
+  const sec = DSI_SECTIONS.find(s => s.id === secId);
+  const vals = sec.items.map(i => { const c = document.querySelector(`input[name="${i.id}"]:checked`); return c ? c.value : null; });
+  const answered = vals.filter(Boolean).length;
+  const hasNS = vals.includes('NS');
+  const allDone = answered === vals.length;
+  const badge = document.getElementById('badge-' + secId);
+  const hdr = document.getElementById('hdr-' + secId);
+  const ico = document.getElementById('ico-' + secId);
+  if (hasNS) { badge.textContent = '⚠️ Action required'; badge.className = 'section-badge badge-issue'; hdr.className = 'section-header has-issue'; ico.style.background = 'var(--red)'; }
+  else if (allDone) { badge.textContent = '✓ Satisfactory'; badge.className = 'section-badge badge-ok'; hdr.className = 'section-header all-ok'; ico.style.background = 'var(--green)'; }
+  else { badge.textContent = answered + '/' + vals.length; badge.className = 'section-badge badge-pending'; hdr.className = 'section-header'; ico.style.background = ''; }
+}
+
+function updateDSIProgress() {
+  const all = DSI_SECTIONS.flatMap(s => s.items);
+  const done = all.filter(i => document.querySelector(`input[name="${i.id}"]:checked`)).length;
+  document.getElementById('dsi-progress').style.width = Math.round(done / all.length * 100) + '%';
+  const banner = document.getElementById('dsi-banner');
+  if (done === all.length) {
+    const hasNS = DSI_SECTIONS.some(s => s.items.some(i => { const c = document.querySelector(`input[name="${i.id}"]:checked`); return c && c.value === 'NS'; }));
+    if (hasNS) { banner.className = 'summary-banner show banner-red'; banner.textContent = '⚠️ Inspection complete — Non-Satisfactory items require corrective action.'; }
+    else { banner.className = 'summary-banner show banner-green'; banner.textContent = '✅ Inspection complete — all items satisfactory.'; }
+  } else { banner.className = 'summary-banner'; }
+}
+
+function toggleSection(id) {
+  const body = document.getElementById('body-' + id);
+  const chev = document.getElementById('chev-' + id);
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  chev.classList.toggle('open', !open);
+}
+
+// ═══════════ PHOTOS ═══════════
+const photoStore = { 'dsi-photos': [], 'fha-photos': [] };
+
+function addPhotos(input, storeId) {
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const obj = { src: e.target.result, caption: file.name.replace(/\.[^.]+$/, ''), id: Date.now() + Math.random() };
+      photoStore[storeId].push(obj);
+      renderPhotos(storeId);
+    };
+    reader.readAsDataURL(file);
+  });
+  input.value = '';
+}
+
+function onDragOver(e, zoneId) { e.preventDefault(); document.getElementById(zoneId).classList.add('dragover'); }
+function onDragLeave(zoneId) { document.getElementById(zoneId).classList.remove('dragover'); }
+function onDrop(e, storeId) {
+  e.preventDefault();
+  const zoneId = storeId === 'dsi-photos' ? 'dsi-dropzone' : 'fha-dropzone';
+  document.getElementById(zoneId).classList.remove('dragover');
+  Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const obj = { src: ev.target.result, caption: file.name.replace(/\.[^.]+$/, ''), id: Date.now() + Math.random() };
+      photoStore[storeId].push(obj);
+      renderPhotos(storeId);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPhotos(storeId) {
+  const grid = document.getElementById(storeId);
+  grid.innerHTML = '';
+  photoStore[storeId].forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'global-photo-card';
+    card.innerHTML = `
+      <img src="${p.src}" alt="${p.caption}">
+      <div class="photo-caption"><input type="text" value="${p.caption}" placeholder="Caption..." onchange="updateCaption('${storeId}',${p.id},this.value)"></div>
+      <div class="remove-gp" onclick="removePhoto('${storeId}',${p.id})">✕</div>`;
+    grid.appendChild(card);
+  });
+}
+
+function updateCaption(storeId, id, val) {
+  const p = photoStore[storeId].find(x => x.id === id);
+  if (p) p.caption = val;
+}
+
+function removePhoto(storeId, id) {
+  photoStore[storeId] = photoStore[storeId].filter(p => p.id !== id);
+  renderPhotos(storeId);
+}
+
+// ═══════════ REPORT GENERATION ═══════════
+function generateReport() {
+  const activeTab = document.querySelector('.tab-panel.active').id;
+  const isDSI = activeTab === 'tab-dsi';
+  const html = isDSI ? buildDSIReport() : buildFHAReport();
+  document.getElementById('report-content').innerHTML = html;
+  document.getElementById('report-modal').classList.add('open');
+}
+
+function buildDSIReport() {
+  const date = document.getElementById('dsi-date').value || new Date().toISOString().split('T')[0];
+  const project = document.getElementById('dsi-project').value || '—';
+  const address = document.getElementById('dsi-address').value || '—';
+  const inspector = document.getElementById('dsi-inspector').value || '—';
+  const title = document.getElementById('dsi-title').value || '—';
+  const seq = document.getElementById('dsi-seq').value || '—';
+  const sig = document.getElementById('dsi-sig').value || '—';
+  const timeEnd = document.getElementById('dsi-time-end').value || '—';
+  const comments = document.getElementById('dsi-comments').value || '';
+
+  let totalS = 0, totalNS = 0, totalNA = 0;
+  DSI_SECTIONS.forEach(s => s.items.forEach(i => {
+    const v = (document.querySelector(`input[name="${i.id}"]:checked`) || {}).value;
+    if (v === 'S') totalS++; else if (v === 'NS') totalNS++; else if (v === 'NA') totalNA++;
+  }));
+  const totalAnswered = totalS + totalNS + totalNA;
+
+  let sectionsHTML = '';
+  DSI_SECTIONS.forEach(sec => {
+    const items = sec.items.map(i => {
+      const c = document.querySelector(`input[name="${i.id}"]:checked`);
+      const val = c ? c.value : null;
+      const actionEl = document.getElementById('act-' + i.id);
+      const action = actionEl ? actionEl.value : '';
+      return { ...i, val, action };
+    });
+    const answered = items.filter(i => i.val).length;
+    const hasNS = items.some(i => i.val === 'NS');
+    const allOk = answered === items.length && !hasNS;
+    if (!answered) return;
+
+    const statusCls = hasNS ? 'rpt-status-issue' : allOk ? 'rpt-status-ok' : 'rpt-status-partial';
+    const statusTxt = hasNS ? '⚠️ Action Required' : allOk ? '✓ Satisfactory' : `${answered}/${items.length} Items`;
+    const itemRows = items.filter(i => i.val).map(i => `
+      <div class="rpt-item-row">
+        <div style="display:flex;align-items:flex-start;flex:1;">
+          <span class="rpt-badge ${i.val === 'S' ? 'rpt-s' : i.val === 'NS' ? 'rpt-ns' : 'rpt-na'}">${i.val}</span>
+          <div style="margin-left:8px;">
+            <div class="rpt-item-text">${i.label}</div>
+            ${i.val === 'NS' && i.action ? `<div class="rpt-action"><strong>Corrective Action Required</strong>${i.action}</div>` : ''}
+          </div>
+        </div>
+        <div class="rpt-item-ref">OHSR ${i.ref}</div>
+      </div>`).join('');
+
+    sectionsHTML += `
+      <div class="rpt-section">
+        <div class="rpt-section-header">
+          <span class="rpt-section-title">${sec.icon} ${sec.name}</span>
+          <span class="${statusCls}">${statusTxt}</span>
+        </div>
+        <div class="rpt-items">${itemRows}</div>
+        ${document.getElementById('note-' + sec.id)?.value ? `<div style="padding:0 20px 10px;font-size:12px;color:var(--gray-700);font-style:italic;">Notes: ${document.getElementById('note-' + sec.id).value}</div>` : ''}
+      </div>`;
+  });
+
+  const photosHTML = buildPhotosSection('dsi-photos');
+
+  return `<div class="rpt">
+    <div class="rpt-header">
+      <div class="rpt-logo-block">
+        <div class="rpt-company">Prostar <span>Contracting</span></div>
+        <div class="rpt-tagline">Health & Safety Program — prostar.ca</div>
+      </div>
+      <div class="rpt-meta-block">
+        <div class="rpt-form-title">Daily Site Safety Inspection</div>
+        <div class="rpt-date">${new Date(date + 'T12:00:00').toLocaleDateString('en-CA', {weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+        <div class="rpt-seq">Seq # ${seq}</div>
+      </div>
+    </div>
+    <div class="rpt-info-grid">
+      <div class="rpt-info-cell"><div class="rpt-info-label">Project</div><div class="rpt-info-value">${project}</div></div>
+      <div class="rpt-info-cell"><div class="rpt-info-label">Site Address</div><div class="rpt-info-value">${address}</div></div>
+      <div class="rpt-info-cell"><div class="rpt-info-label">Inspector / Title</div><div class="rpt-info-value">${inspector} — ${title}</div></div>
+    </div>
+    <div class="rpt-summary-bar">
+      <div class="rpt-summary-cell"><div class="rpt-summary-num num-total">${totalAnswered}</div><div class="rpt-summary-label">Items Inspected</div></div>
+      <div class="rpt-summary-cell"><div class="rpt-summary-num num-s">${totalS}</div><div class="rpt-summary-label">Satisfactory</div></div>
+      <div class="rpt-summary-cell"><div class="rpt-summary-num num-ns">${totalNS}</div><div class="rpt-summary-label">Non-Satisfactory</div></div>
+      <div class="rpt-summary-cell"><div class="rpt-summary-num num-na">${totalNA}</div><div class="rpt-summary-label">Not Applicable</div></div>
+    </div>
+    ${sectionsHTML}
+    ${photosHTML}
+    ${comments ? `<div class="rpt-section"><div class="rpt-section-header"><span class="rpt-section-title">💬 General Comments</span></div><div style="padding:12px 20px;font-size:13px;color:var(--gray-700);">${comments}</div></div>` : ''}
+    <div class="rpt-signature-block">
+      <div class="rpt-sig-field"><div class="rpt-sig-label">Inspector Signature</div><div class="rpt-sig-line">${sig}</div></div>
+      <div class="rpt-sig-field"><div class="rpt-sig-label">Time Ended</div><div class="rpt-sig-line">${timeEnd}</div></div>
+    </div>
+    <div class="rpt-footer">
+      <span>Generated: ${new Date().toLocaleString('en-CA')}</span>
+      <span><strong>Prostar Contracting Ltd.</strong> — WorkSafeBC Jurisdiction — OHSR BC Reg. 296/97</span>
+    </div>
+  </div>`;
+}
+
+function buildFHAReport() {
+  const date = document.getElementById('fha-date').value || new Date().toISOString().split('T')[0];
+  const project = document.getElementById('fha-project').value || '—';
+  const address = document.getElementById('fha-address').value || '—';
+  const supervisor = document.getElementById('fha-supervisor').value || '—';
+  const task = document.getElementById('fha-task').value || '—';
+  const weather = document.getElementById('fha-weather').value || '—';
+  const controls = document.getElementById('fha-controls').value || '—';
+  const workers = document.getElementById('fha-workers').value || '—';
+  const sig = document.getElementById('fha-sig').value || '—';
+  const time = document.getElementById('fha-time').value || '—';
+
+  const hazardIds = Object.keys(checkedHazards);
+  const hazardRows = hazardIds.map(id => {
+    const d = riskData[id] || {};
+    const riskEl = document.getElementById('rr-' + id);
+    const riskText = riskEl ? riskEl.textContent : '—';
+    let sClass = 'risk-na';
+    if (d.level === 'Immediate') sClass = 'risk-imminent';
+    else if (d.level === 'Serious') sClass = 'risk-serious';
+    else if (d.level === 'Moderate') sClass = 'risk-moderate';
+    else if (d.level === 'Minor') sClass = 'risk-minor';
+    return `<div class="rpt-hazard-row">
+      <div class="rpt-hazard-name">⚠️ ${checkedHazards[id]}</div>
+      <div class="rpt-sev ${d.sev ? 'risk-moderate' : 'risk-na'}">${d.sev ? 'Sev: ' + d.sev : '—'}</div>
+      <div class="rpt-prob ${d.prob ? 'risk-moderate' : 'risk-na'}">${d.prob ? 'Prob: ' + d.prob : '—'}</div>
+      <div class="${sClass} rpt-risk">${riskText}</div>
+    </div>`;
+  }).join('');
+
+  // PPE selected
+  const ppeSelected = Array.from(document.querySelectorAll('#ppe-checkboxes input:checked')).map(cb => cb.parentElement.textContent.trim()).join(', ') || 'None specified';
+
+  const photosHTML = buildPhotosSection('fha-photos');
+
+  return `<div class="rpt">
+    <div class="rpt-header">
+      <div class="rpt-logo-block">
+        <div class="rpt-company">Prostar <span>Contracting</span></div>
+        <div class="rpt-tagline">Health & Safety Program — prostar.ca</div>
+      </div>
+      <div class="rpt-meta-block">
+        <div class="rpt-form-title">Field Level Hazard Assessment</div>
+        <div class="rpt-date">${new Date(date + 'T12:00:00').toLocaleDateString('en-CA', {weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+      </div>
+    </div>
+    <div class="rpt-info-grid">
+      <div class="rpt-info-cell"><div class="rpt-info-label">Project</div><div class="rpt-info-value">${project}</div></div>
+      <div class="rpt-info-cell"><div class="rpt-info-label">Site Address</div><div class="rpt-info-value">${address}</div></div>
+      <div class="rpt-info-cell"><div class="rpt-info-label">Weather</div><div class="rpt-info-value">${weather}</div></div>
+    </div>
+    <div class="rpt-info-grid">
+      <div class="rpt-info-cell"><div class="rpt-info-label">Supervisor</div><div class="rpt-info-value">${supervisor}</div></div>
+      <div class="rpt-info-cell" style="grid-column:span 2"><div class="rpt-info-label">Task / Work Activity</div><div class="rpt-info-value">${task}</div></div>
+    </div>
+    <div class="rpt-summary-bar">
+      <div class="rpt-summary-cell"><div class="rpt-summary-num num-total">${hazardIds.length}</div><div class="rpt-summary-label">Hazards Identified</div></div>
+      <div class="rpt-summary-cell"><div class="rpt-summary-num" style="color:var(--red)">${Object.values(riskData).filter(d=>d.level==='Immediate').length}</div><div class="rpt-summary-label">Immediate Risk</div></div>
+      <div class="rpt-summary-cell"><div class="rpt-summary-num" style="color:var(--yellow)">${Object.values(riskData).filter(d=>d.level==='Serious'||d.level==='Moderate').length}</div><div class="rpt-summary-label">Serious / Moderate</div></div>
+      <div class="rpt-summary-cell"><div class="rpt-summary-num num-s">${Object.values(riskData).filter(d=>d.level==='Minor').length}</div><div class="rpt-summary-label">Minor Risk</div></div>
+    </div>
+    <div class="rpt-section">
+      <div class="rpt-section-header"><span class="rpt-section-title">⚠️ Identified Hazards & Risk Ratings</span><span class="rpt-section-title" style="font-size:11px;color:var(--gray-400)">OHSR 4.3</span></div>
+      <div class="rpt-hazard-section">
+        <div class="rpt-hazard-title" style="display:grid;grid-template-columns:1fr 70px 80px 90px;gap:8px;font-size:10px;color:var(--gray-400);">
+          <span>Hazard</span><span>Severity</span><span>Probability</span><span>Risk Level</span>
+        </div>
+        ${hazardRows || '<div class="no-hazards-note">No hazards identified.</div>'}
+      </div>
+    </div>
+    <div class="rpt-section">
+      <div class="rpt-section-header"><span class="rpt-section-title">🛡️ Controls Implemented</span><span class="rpt-section-title" style="font-size:11px;color:var(--gray-400)">OHSR 4.3(2)</span></div>
+      <div style="padding:12px 20px;font-size:13px;color:var(--gray-700);">${controls}</div>
+    </div>
+    <div class="rpt-section">
+      <div class="rpt-section-header"><span class="rpt-section-title">🥽 PPE Required</span></div>
+      <div style="padding:12px 20px;font-size:13px;color:var(--gray-700);">${ppeSelected}</div>
+    </div>
+    <div class="rpt-section">
+      <div class="rpt-section-header"><span class="rpt-section-title">👷 Workers Briefed</span><span class="rpt-section-title" style="font-size:11px;color:var(--gray-400)">OHSR 4.3(3)</span></div>
+      <div style="padding:12px 20px;font-size:13px;color:var(--gray-700);">${workers}</div>
+    </div>
+    ${photosHTML}
+    <div class="rpt-signature-block">
+      <div class="rpt-sig-field"><div class="rpt-sig-label">Supervisor Signature</div><div class="rpt-sig-line">${sig}</div></div>
+      <div class="rpt-sig-field"><div class="rpt-sig-label">Time Completed</div><div class="rpt-sig-line">${time}</div></div>
+    </div>
+    <div class="rpt-footer">
+      <span>Generated: ${new Date().toLocaleString('en-CA')}</span>
+      <span><strong>Prostar Contracting Ltd.</strong> — WorkSafeBC Jurisdiction — OHSR BC Reg. 296/97</span>
+    </div>
+  </div>`;
+}
+
+function buildPhotosSection(storeId) {
+  const photos = photoStore[storeId];
+  if (!photos.length) return '';
+  const grid = photos.map(p => `
+    <div class="rpt-photo-card">
+      <img src="${p.src}" alt="${p.caption}">
+      <div class="rpt-photo-caption">${p.caption || 'No caption'}</div>
+    </div>`).join('');
+  return `<div class="rpt-section">
+    <div class="rpt-section-header"><span class="rpt-section-title">📷 Site Photos (${photos.length})</span></div>
+    <div class="rpt-photos-section"><div class="rpt-photo-grid">${grid}</div></div>
+  </div>`;
+}
+
+function closeModal() { document.getElementById('report-modal').classList.remove('open'); }
+
+function printReport() {
+  const content = document.getElementById('report-content').innerHTML;
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Prostar Safety Report</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0;padding:0;font-size:12px;color:#1a1f2e;}
+    :root{--navy:#1A2B4A;--orange:#E8611A;--orange-mid:#F5A06A;--gray-50:#F7F8FA;--gray-100:#EDEEF1;--gray-200:#D5D7DC;--gray-400:#9099A8;--gray-700:#3D4456;--gray-900:#1A1F2E;--green:#1A6B3C;--green-light:#E6F4EC;--red:#B91C1C;--red-light:#FEF2F2;--yellow:#854D0E;--yellow-light:#FEFCE8;}
+    ${document.querySelector('style').textContent}
+  </style></head><body>${content}</body></html>`);
+  w.document.close();
+  setTimeout(() => { w.print(); }, 500);
+}
+
+function savePDF() {
+  alert('To save as PDF:\n\n1. Click "🖨 Print Report"\n2. In the print dialog, select "Save as PDF" as the destination\n3. Save with the project name and date as the filename\n\nTip: Set margins to "None" or "Minimum" in the print dialog for best results.');
+}
+
+// ═══════════ UTILS ═══════════
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function clearForm() {
+  if (!confirm('Clear all form data? This cannot be undone.')) return;
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('.insp-row').forEach(r => r.classList.remove('ns-active'));
+  document.querySelectorAll('.action-row').forEach(r => r.classList.remove('visible'));
+  document.querySelectorAll('textarea,input[type=text],input[type=time]').forEach(i => i.value = '');
+  document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+  document.querySelectorAll('#ppe-checkboxes input').forEach(cb => { cb.checked = false; cb.parentElement.style.background = '#fff'; cb.parentElement.style.borderColor = 'var(--gray-200)'; });
+  Object.keys(checkedHazards).forEach(k => delete checkedHazards[k]);
+  Object.keys(riskData).forEach(k => delete riskData[k]);
+  document.querySelectorAll('.fha-item').forEach(i => i.classList.remove('checked'));
+  photoStore['dsi-photos'] = []; photoStore['fha-photos'] = [];
+  document.getElementById('dsi-photos').innerHTML = '';
+  document.getElementById('fha-photos').innerHTML = '';
+  DSI_SECTIONS.forEach(s => {
+    document.getElementById('badge-' + s.id).textContent = '—';
+    document.getElementById('badge-' + s.id).className = 'section-badge badge-pending';
+    const hdr = document.getElementById('hdr-' + s.id);
+    if (hdr) { hdr.className = 'section-header'; }
+    const ico = document.getElementById('ico-' + s.id);
+    if (ico) ico.style.background = '';
+  });
+  document.getElementById('dsi-progress').style.width = '0%';
+  document.getElementById('fha-progress').style.width = '0%';
+  document.getElementById('dsi-banner').className = 'summary-banner';
+  updateHazardBadge(); updateRiskRows();
+  setToday();
+}
+
+function setToday() {
+  const t = new Date().toISOString().split('T')[0];
+  document.getElementById('dsi-date').value = t;
+  document.getElementById('fha-date').value = t;
+}
+
+// ═══════════ INIT ═══════════
+buildDSI();
+buildFHA();
+setToday();
+</script>
+</body>
+</html>
